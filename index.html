@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BMI Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="container">
+    <h1>BMI Calculator</h1>
+
+    <!-- WEIGHT -->
+    <div class="input-group">
+      <label>Weight</label>
+      <div class="row">
+        <div class="col">
+          <input type="number" id="weight" placeholder="Enter weight" />
+        </div>
+        <div class="col">
+          <select id="weightUnit">
+            <option value="kg">kg</option>
+            <option value="lbs">lbs (pounds)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- HEIGHT -->
+    <div class="input-group">
+      <label>Height</label>
+      <select id="heightType" onchange="toggleHeightInputs()">
+        <option value="cm">Centimeters (cm)</option>
+        <option value="ft">Feet + Inches</option>
+      </select>
+    </div>
+
+    <!-- HEIGHT IN CM -->
+    <div class="input-group" id="heightCmBox">
+      <input type="number" id="heightCm" placeholder="Enter height in cm">
+    </div>
+
+    <!-- HEIGHT IN FEET + INCHES -->
+    <div class="row" id="heightFtInBox" style="display:none;">
+      <div class="col">
+        <input type="number" id="heightFt" placeholder="Feet">
+      </div>
+      <div class="col">
+        <input type="number" id="heightIn" placeholder="Inches">
+      </div>
+    </div>
+
+    <button onclick="calculateBMI()">Calculate BMI</button>
+
+    <!-- RESULT -->
+    <div class="result-box" id="resultBox">
+      <h2>Your BMI</h2>
+      <div class="result-value" id="bmiValue"></div>
+      <div class="status" id="bmiStatus"></div>
+    </div>
+  </div>
+  <script src="bmi.js"></script>
+
+</body>
+
+</html>
